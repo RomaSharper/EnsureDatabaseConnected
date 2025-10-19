@@ -1,0 +1,311 @@
+﻿<Window x:Class="EnsureDatabaseConnected.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+        mc:Ignorable="d"
+        Width="450"
+        Height="350"
+        FontSize="14"
+        FontFamily="Inter"
+        WindowStyle="None"
+        BorderBrush="#666"
+        ResizeMode="NoResize"
+        Foreground="#DFDFDF"
+        BorderThickness="1"
+        AllowsTransparency="True"
+        Background="Transparent"
+        SnapsToDevicePixels="True"
+        Title="EnsureDatabaseConnected"
+        WindowStartupLocation="CenterScreen"
+        Icon="{svg:SvgImage Source=/Icons/Databases/databaseDark.svg, OptimizePath=True}">
+    
+    <Grid Background="#282B30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <!--Top Logo Menu-->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Background="Transparent"
+                    MouseDown="DragWindow_MouseDown">
+            <svg:SvgViewbox Width="20"
+                            Height="20"
+                            Margin="10,0"
+                            Source="/Icons/Databases/databaseDark.svg"/>
+            <TextBlock Margin="0,5" VerticalAlignment="Center"
+                       Text="Ensure Database Connected"/>
+        </StackPanel>
+        
+        <!--Top Buttons Menu-->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    FlowDirection="RightToLeft">
+            
+            <Button x:Name="CloseBtn"
+                    IsTabStop="False"
+                    Click="ButtonBase_OnClick"
+                    Style="{StaticResource ResourceKey=CloseButtonStyle}"/>
+            <!--<Button x:Name="RestoreBtn"
+                    Click="ButtonBase_OnClick"
+                    Style="{StaticResource ResourceKey=RestoreButtonStyle}"/>-->
+            <Button IsTabStop="False"
+                    x:Name="MinimizeBtn"
+                    Click="ButtonBase_OnClick"
+                    Style="{StaticResource ResourceKey=MinimizeButtonStyle}"/>
+            
+        </StackPanel>
+        
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            
+            <Grid Grid.Row="0">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Data Source"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    
+                    <ComboBox Width="335"
+                              x:Name="DbDataSource"
+                              ItemsSource="{Binding Databases}"
+                              Style="{StaticResource IconComboBox}"
+                              SelectionChanged="DbDataSource_OnSelectionChanged">
+                        <ComboBox.Resources>
+                            <DataTemplate x:Key="SelectedItemTemplate">
+                                <StackPanel Orientation="Horizontal">
+                                    <svg:SvgViewbox Source="{Binding Path=ImageSource}" Width="12" Height="12" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding Path=Name}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.Resources>
+                        <ComboBox.ItemTemplate>
+                            <ItemContainerTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <svg:SvgViewbox Width="12"
+                                                    Height="12"
+                                                    Margin="10"
+                                                    Source="{Binding Path=ImageSource}"/>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{Binding Path=Name}"/>
+                                </StackPanel>
+                            </ItemContainerTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ComboBoxItem">
+                                            <Border BorderBrush="#666"
+                                                    BorderThickness="0,1">
+                                                <StackPanel x:Name="StackPanel"
+                                                            Background="#2b2b2b"
+                                                            Orientation="Horizontal">
+                                                    <svg:SvgViewbox Width="12"
+                                                                    Height="12"
+                                                                    Margin="10"
+                                                                    Source="{Binding Path=ImageSource}"/>
+                                                    <TextBlock VerticalAlignment="Center"
+                                                               Text="{Binding Path=Name}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#343434" TargetName="StackPanel"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="1">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,10,0">
+                         <TextBlock Text="Host:"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,10,0"/>
+                         <TextBox Width="250"
+                                  x:Name="DbHost"
+                                  IsEnabled="False"
+                                  TextChanged="DbHost_OnTextChanged"
+                                  Style="{StaticResource DarkTextBox}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Port:"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+                        <TextBox Width="83"
+                                 x:Name="DbPort"
+                                 IsEnabled="False"
+                                 TextChanged="DbPort_OnTextChanged"
+                                 Style="{StaticResource DarkTextBox}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="2">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Filename:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <TextBox Width="357"
+                             IsEnabled="False"
+                             x:Name="DbFilename"
+                             TextChanged="DbInstance_OnTextChanged"
+                             Style="{StaticResource DarkTextBox}"/>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="3">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Database Name:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <TextBox Width="314"
+                             x:Name="DbName"
+                             IsEnabled="False"
+                             TextChanged="DbName_OnTextChanged"
+                             Style="{StaticResource DarkTextBox}"/>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="4">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Authentication:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <ComboBox Width="316"
+                              IsEnabled="False"
+                              x:Name="DbAuthentication"
+                              Style="{StaticResource DarkComboBox}"
+                              ItemsSource="{Binding Path=Authentications}"
+                              SelectionChanged="DbAuthentication_OnSelectionChanged">
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ComboBoxItem">
+                                            <Border BorderBrush="#666"
+                                                    BorderThickness="0,1">
+                                                <StackPanel Height="28"
+                                                            x:Name="StackPanel"
+                                                            Background="#2b2b2b"
+                                                            Orientation="Horizontal">
+                                                    <TextBlock Margin="10,0"
+                                                               VerticalAlignment="Center"
+                                                               Text="{Binding Path=Value}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#343434" TargetName="StackPanel"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="5">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,10,0">
+                        <TextBlock Text="User:"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+                        <TextBox Width="150"
+                                 x:Name="DbUser"
+                                 IsEnabled="False"
+                                 TextChanged="DbUser_OnTextChanged"
+                                 Style="{StaticResource DarkTextBox}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Password:"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+                        <PasswordBox Width="152"
+                                     IsEnabled="False"
+                                     x:Name="DbPassword"
+                                     PasswordChanged="DbPassword_OnPasswordChanged"
+                                     Style="{StaticResource DarkPasswordBox}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        
+            <Grid Grid.Row="6">
+                <StackPanel Margin="12,8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="URL:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <TextBox Width="387"
+                             x:Name="DbUrl"
+                             Style="{StaticResource DarkTextBox}">
+                        <TextBox.ToolTip>
+                            <ToolTip BorderBrush="#666"
+                                     Background="#2b2b2b"
+                                     BorderThickness="1">
+                                <TextBlock Foreground="#DFDFDF"
+                                           Text="Overrides everything what was set before"/>
+                            </ToolTip>
+                        </TextBox.ToolTip>
+                    </TextBox>
+                </StackPanel>
+            </Grid>
+            
+            <Grid Grid.Row="7">
+                <StackPanel Orientation="Horizontal"
+                            FlowDirection="RightToLeft">
+                    
+                    <Button Content="OK"
+                            x:Name="TestBtn"
+                            Padding="16,0"
+                            Click="TestBtn_OnClick"
+                            HorizontalAlignment="Right"
+                            Margin="10,5,5,5"
+                            Style="{StaticResource BlueButton}"/>
+                    
+                    <Button Content="COPY"
+                            x:Name="CopyBtn"
+                            Padding="16,0"
+                            Click="CopyBtn_OnClick"
+                            HorizontalAlignment="Right"
+                            Margin="10,5,5,5"
+                            Style="{StaticResource BlueButton}"/>
+                    
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

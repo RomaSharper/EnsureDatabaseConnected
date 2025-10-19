@@ -1,0 +1,78 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <LangVersion>preview</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+		<ApplicationIcon>Icons\Databases\databaseDark.ico</ApplicationIcon>
+		<ProductName>Ensure Db Connected</ProductName>
+		<Title>EDC</Title>
+		<SuiteName>Roman Java</SuiteName>
+		<Company>Roman Java</Company>
+		<Copyright>Roman Java Corporation</Copyright>
+		<Description>Testing connection of db</Description>
+		<ProductVersion>1.0.0</ProductVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MySql.Data" Version="8.3.0" />
+      <PackageReference Include="Npgsql" Version="8.0.2" />
+      <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="3.21.140" />
+      <PackageReference Include="SharpVectors.Wpf" Version="1.8.4" />
+      <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+      <PackageReference Include="System.Data.SQLite" Version="1.0.118" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="Icons\closeDark.svg" />
+      <None Remove="Icons\Databases\databaseDark.ico" />
+      <Resource Include="Icons\closeDark.svg" />
+      <None Remove="Icons\closeDarkHover.svg" />
+      <Resource Include="Icons\closeDarkHover.svg" />
+      <None Remove="Icons\closeHover.svg" />
+      <Resource Include="Icons\closeHover.svg" />
+      <None Remove="Icons\minimizeDark.svg" />
+      <Resource Include="Icons\Databases\databaseDark.ico" />
+      <Resource Include="Icons\minimizeDark.svg" />
+      <None Remove="Icons\minimizeDarkHover.svg" />
+      <Resource Include="Icons\minimizeDarkHover.svg" />
+      <None Remove="Icons\restoreEnabledDark.svg" />
+      <Resource Include="Icons\restoreEnabledDark.svg" />
+      <None Remove="Icons\restoreEnabledDarkHover.svg" />
+      <Resource Include="Icons\restoreEnabledDarkHover.svg" />
+      <None Remove="Icons\restoreMaximizeDark.svg" />
+      <Resource Include="Icons\restoreMaximizeDark.svg" />
+      <None Remove="Icons\restoreMaximizeDarkHover.svg" />
+      <Resource Include="Icons\restoreMaximizeDarkHover.svg" />
+      <None Remove="Icons\Databases\databaseDark.svg" />
+      <Resource Include="Icons\Databases\databaseDark.svg" />
+      <None Remove="Icons\Databases\databaseLight.svg" />
+      <Resource Include="Icons\Databases\databaseLight.svg" />
+      <None Remove="Icons\Databases\MySQLDark.svg" />
+      <Resource Include="Icons\Databases\MySQLDark.svg" />
+      <None Remove="Icons\Databases\MySQLLight.svg" />
+      <Resource Include="Icons\Databases\MySQLLight.svg" />
+      <None Remove="Icons\Databases\OracleDark.svg" />
+      <Resource Include="Icons\Databases\OracleDark.svg" />
+      <None Remove="Icons\Databases\OracleLight.svg" />
+      <Resource Include="Icons\Databases\OracleLight.svg" />
+      <None Remove="Icons\Databases\PostgreSQLDark.svg" />
+      <Resource Include="Icons\Databases\PostgreSQLDark.svg" />
+      <None Remove="Icons\Databases\PostgreSQLLight.svg" />
+      <Resource Include="Icons\Databases\PostgreSQLLight.svg" />
+      <None Remove="Icons\Databases\SQLiteDark.svg" />
+      <Resource Include="Icons\Databases\SQLiteDark.svg" />
+      <None Remove="Icons\Databases\SQLiteLight.svg" />
+      <Resource Include="Icons\Databases\SQLiteLight.svg" />
+      <None Remove="Icons\Databases\databaseDark.png" />
+      <Resource Include="Icons\Databases\databaseDark.png" />
+      <None Remove="Icons\Databases\SQLServerLight.svg" />
+      <Resource Include="Icons\Databases\SQLServerLight.svg" />
+      <None Remove="Icons\Databases\SQLServerDark.svg" />
+      <Resource Include="Icons\Databases\SQLServerDark.svg" />
+    </ItemGroup>
+
+</Project>
